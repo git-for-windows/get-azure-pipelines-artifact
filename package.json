@@ -30,7 +30,7 @@
     "@actions/core": "^2.0.3",
     "@adobe/node-fetch-retry": "^2.2.0",
     "node-fetch": "^2.7.0",
-    "unzipper": "^0.12.3"
+    "unzipper": "^0.12.4"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "^5.8.0",
