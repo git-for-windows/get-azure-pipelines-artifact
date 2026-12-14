@@ -65064,8 +65064,9 @@ module.exports = function centralDirectory(source, options) {
             // to avoid zip slip (writing outside of the destination), we resolve
             // the target path, and make sure it's nested in the intended
             // destination, or not extract it otherwise.
-            const extractPath = path.join(opts.path, entry.path);
-            if (extractPath.indexOf(opts.path) != 0) {
+            const extractPath = path.join(opts.path, entry.path.replace(/\\/g, '/'));
+            const rel = path.relative(opts.path, extractPath);
+            if (rel === '' || rel.startsWith('..') || path.isAbsolute(rel)) {
               return;
             }
 
@@ -65599,7 +65600,8 @@ function Extract (opts) {
     // NOTE: Need to normalize to forward slashes for UNIX OS's to properly
     // ignore the zip slipped file entirely
     const extractPath = path.join(opts.path, entry.path.replace(/\\/g, '/'));
-    if (extractPath.indexOf(opts.path) != 0) {
+    const rel = path.relative(opts.path, extractPath);
+    if (rel === '' || rel.startsWith('..') || path.isAbsolute(rel)) {
       return cb();
     }
 
